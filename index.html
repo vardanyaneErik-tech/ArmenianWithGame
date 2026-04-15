@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<title>Գոյականների խաղ</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+/* բառեր */
+.word {
+  display:inline-block;
+  margin:10px;
+  padding:10px;
+  border:1px solid black;
+  cursor:pointer;
+}
+
+.correct {
+  background-color: lightgreen;
+}
+
+.wrong {
+  background-color: lightcoral;
+}
+
+/* կոճակ */
+#retryBtn {
+  margin-top: 20px;
+  width: 220px;
+  height: 55px;
+  background: linear-gradient(45deg, #4CAF50, #2E7D32);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#retryBtn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #66BB6A, #388E3C);
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 id="title">Գտիր 8 գոյականները</h2>
+<p id="status">Գտած: 0 / 8 | Սխալներ: 0</p>
+
+<div id="words"></div>
+
+<!-- LESSON -->
+<div id="lesson" style="display:none; padding:20px; line-height:1.7;">
+
+<h3>Գոյական</h3>
+
+<p>
+Գոյականը խոսքի մաս է, որը ցույց է տալիս առարկա (լայն իմաստով) կամ անձ։
+Այն պատասխանում է ո՞վ, ովքե՞ր (անձերի դեպքում) և ի՞նչ, ինչե՞ր (իրերի, երևույթների, կենդանիների դեպքում) հարցերին։
+</p>
+
+<p><b>Ահա գոյականի հիմնական հատկանիշները.</b></p>
+
+<p>
+<b>1. Գոյականի տեսակները</b><br>
+Անձնանիշ: Մարդկանց մատնանշող բառեր (օրինակ՝ բժիշկ, մայրիկ, աշակերտ)։<br>
+Իրանիշ: Իրեր, կենդանիներ, բնության երևույթներ, հասկացություններ (օրինակ՝ սեղան, շուն, անձրև, սեր)։
+</p>
+
+<p>
+<b>2. Հատուկ և հասարակ</b><br>
+Հատուկ: Միատեսակ առարկաներից մեկին տրվող առանձին անունը (օրինակ՝ Արարատ, Երևան, Հայկ)։ Միշտ գրվում են մեծատառով։<br>
+Հասարակ: Միատեսակ առարկաների ընդհանուր անունը (օրինակ՝ սար, քաղաք, տղա)։
+</p>
+
+<p>
+<b>3. Թիվը</b><br>
+Գոյականները լինում են եզակի (մեկ առարկա) և հոգնակի (մեկից ավելի)։<br>
+տուն → տներ<br>
+քաղաք → քաղաքներ<br>
+Միավանկ բառերին ավելանում է -եր (տուն-տներ, գիրք-գրքեր)։<br>
+Բազմավանկ բառերին ավելանում է -ներ (քաղաք-քաղաքներ, սեղան-սեղաններ)։
+</p>
+
+<p>
+<b>4. Հոլովում</b><br>
+Գոյականները փոփոխվում են ըստ հոլովների՝ կախված նախադասության մեջ իրենց դերից։ Հայերենում կա 7 հոլով (Ուղղական, Սեռական, Տրական, Հայցական, Բացառական, Գործիական, Ներգոյական)։
+</p>
+
+<p>
+<b>Օրինակ</b><br>
+Անահիտը (ո՞վ - գոյական) գրիչով (ինչո՞վ - գոյական) գրում է տետրում (ինչո՞ւմ - գոյական)։
+</p>
+
+<button id="retryBtn" onclick="restartGame()">Փորձել նորից 🔁</button>
+
+</div>
+
+<script>
+
+const words = [
+  {word:"սեղան", type:"noun"},
+  {word:"վազել", type:"verb"},
+  {word:"գիրք", type:"noun"},
+  {word:"գեղեցիկ", type:"adj"},
+  {word:"տուն", type:"noun"},
+  {word:"ուտել", type:"verb"},
+  {word:"մեքենա", type:"noun"},
+  {word:"արագ", type:"adj"},
+  {word:"ծառ", type:"noun"},
+  {word:"քայլել", type:"verb"},
+  {word:"դուռ", type:"noun"},
+  {word:"խելացի", type:"adj"},
+  {word:"քաղաք", type:"noun"},
+  {word:"լողալ", type:"verb"},
+  {word:"շուն", type:"noun"}
+];
+
+let found = 0;
+let mistakes = 0;
+
+const container = document.getElementById("words");
+const status = document.getElementById("status");
+
+words.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "word";
+  div.innerText = item.word;
+
+  div.onclick = () => {
+
+    if (div.classList.contains("correct") || div.classList.contains("wrong")) return;
+
+    if (item.type === "noun") {
+      div.classList.add("correct");
+      found++;
+    } else {
+      div.classList.add("wrong");
+      mistakes++;
+      alert("Սխալվեցիր ❌");
+    }
+
+    status.innerText = `Գտած: ${found} / 8 | Սխալներ: ${mistakes}`;
+
+    if (found === 8) {
+      setTimeout(() => {
+
+        if (mistakes >= 3) {
+          alert("Ձեր արդյունքը միջինից բավականին ցածր է ❌");
+          showLesson();
+        } else {
+          alert(`Ապրես 🎉 Դու գտար բոլոր գոյականները!\nՍխալներ: ${mistakes}`);
+          showLesson();
+        }
+
+      }, 50);
+    }
+  };
+
+  container.appendChild(div);
+});
+
+function showLesson() {
+  document.getElementById("words").style.display = "none";
+  document.getElementById("status").style.display = "none";
+  document.getElementById("title").style.display = "none";
+
+  document.getElementById("lesson").style.display = "block";
+}
+
+function restartGame() {
+  location.reload();
+}
+
+</script>
+
+</body>
+</html>
